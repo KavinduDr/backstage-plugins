@@ -69,6 +69,27 @@ auth:
   providers:
     # See https://backstage.io/docs/auth/guest/provider
     guest: {}
+    asgardeo:
+      development:
+        clientId: reeG8U2HT5NbLOGHbIDQo5Ljfaoa
+        clientSecret: IX9Zg3eycTbJzwJIU4KfTbHPezuhx9WZb20xUysE59ga
+        issuer: https://api.asgardeo.io/t/starkindustriesdemo/oauth2/token
+        authorizationUrl: https://api.asgardeo.io/t/starkindustriesdemo/oauth2/authorize
+        tokenUrl: https://api.asgardeo.io/t/starkindustriesdemo/oauth2/token
+        userInfoUrl: https://api.asgardeo.io/t/starkindustriesdemo/oauth2/userinfo
+        callbackUrl: http://localhost:7007/api/auth/asgardeo/handler/frame
+        scopes:
+          - openid
+          - profile
+          - email
+        signIn:
+          resolver:
+            [
+              {
+                resolver: 'emailLocalPartMatchingUserEntityName',
+                profileTransform: 'asgardeo',
+              },
+            ]
 
 scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
@@ -85,7 +106,7 @@ catalog:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
   rules:
-    - allow: [Component, System, API, Resource, Location]
+    - allow: [Component, System, API, Resource, Location, User, Group]
   locations:
     # Local example template
     - type: file
